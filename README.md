@@ -2,10 +2,12 @@
 
 ![3D render of the board](E80-900M2213S_SE050_Breakout-3D.JPG)
 
-A breakout board for the **Ebyte E80-900M2213S** dual-band LoRa module (Semtech **LR1121**, sub-GHz
-and 2.4 GHz) with an **NXP EdgeLock SE050E2** secure element next to it. The radio's SPI bus and
-control lines and the secure element's I²C bus all come out on one 14-pin 2.54 mm header. Each antenna
-port has its own right-angle SMA connector, fed by a 50 Ω line.
+A breakout board for the **Ebyte E80-900M2213S**, **Ebyte E80-400M2213S** dual-band LoRa module 
+(Semtech **LR1121**, sub-GHz and 2.4 GHz) or the **Ebyte E80-900M2212S**, **Ebyte E80-400M2212S** 
+dual-band LoRa module (Semtech **LR2021**, sub-GHz and 2.4 GHz) with an **NXP EdgeLock SE050E2** 
+secure element next to it. The radio's SPI bus and control lines and the secure element's I²C bus 
+all come out on one 14-pin 2.54 mm header. Each antenna port has its own right-angle SMA connector, 
+fed by a 50 Ω line.
 
 68.92 × 51.80 mm, two layers, 1.6 mm, four M2.5 mounting holes. Designed in KiCad 10. The project is
 self-contained: the symbols, footprints and 3D models of every non-standard part are in [`lib/`](lib/),
@@ -70,7 +72,7 @@ All logic is 3.3 V.
 
 | Ref | Value | Footprint | Purpose |
 |-----|-------|-----------|---------|
-| U1 | Ebyte E80-900M2213S | 26-position castellated module | LR1121 dual-band LoRa radio |
+| U1 | Ebyte E80-X00M221XS | 26-position castellated module | LR1121 dual-band LoRa radio |
 | IC2 | NXP SE050E2HQ1/Z01Z3Z | HX2QFN20, 3 × 3 mm | secure element |
 | SMA1, SMA2 | HJ-SMA175 (LCSC C1509213) | right-angle SMA jack, through-hole | 2.4 GHz and sub-GHz antenna ports |
 | C9 | 22 µF / 6.3 V (LCSC C2161824) | aluminium polymer, SMD Ø4 × 5.5 mm | bulk capacitance on the module supply, 200 mΩ ESR |
