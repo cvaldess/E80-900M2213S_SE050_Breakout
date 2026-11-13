@@ -26,16 +26,16 @@ so it opens on any machine without installing extra libraries.
 > violations, but no board has been built or tested. The RF line impedance is calculated, not
 > measured. Read [Fabrication](#fabrication) before ordering.
 
-## Made with Claude and Konnect
+## Made with Claude and Konnect-EDA
 
 This board was designed by [cvaldess](https://github.com/cvaldess) with the help of **Claude**
 (Anthropic's AI model), working on the KiCad project through
-**[Konnect](https://github.com/mixelpixx/Konnect)**, an MCP server that lets an AI agent read,
+**[Konnect-EDA](https://github.com/Orchis-ai-LLC/Konnect-EDA)**, an MCP server that lets an AI agent read,
 check and edit KiCad designs through KiCad's own tooling instead of rewriting the files as text.
 
 Claude reviewed the RF layout against the module's manual, reshaped the antenna feed lines, built the
 generic E80 symbol and footprint, checked the design rules, added the 3D models and generated the
-fabrication and assembly files. It did this through Konnect, together with KiCad's own command-line and
+fabrication and assembly files. It did this through Konnect-EDA, together with KiCad's own command-line and
 Python tools. Commits it co-authored carry its `Co-Authored-By` line.
 
 ## Connectors
