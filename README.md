@@ -1,13 +1,22 @@
-# E80-900M2213S + SE050 Breakout
+# E80-X00M221XS + SE050 Breakout
 
 ![3D render of the board](E80-900M2213S_SE050_Breakout-3D.JPG)
 
-A breakout board for the **Ebyte E80-900M2213S**, **Ebyte E80-400M2213S** dual-band LoRa module 
-(Semtech **LR1121**, sub-GHz and 2.4 GHz) or the **Ebyte E80-900M2212S**, **Ebyte E80-400M2212S** 
-dual-band LoRa module (Semtech **LR2021**, sub-GHz and 2.4 GHz) with an **NXP EdgeLock SE050E2** 
-secure element next to it. The radio's SPI bus and control lines and the secure element's I²C bus 
-all come out on one 14-pin 2.54 mm header. Each antenna port has its own right-angle SMA connector, 
-fed by a 50 Ω line.
+<a href="https://www.pcbway.com/project/shareproject/E80_900M2213S_SE050_Breakout_48d6f62d.html"><img src="https://www.pcbway.com/project/img/images/frompcbway-1220.png" alt="PCB from PCBWay" /></a>
+
+A breakout board for the **Ebyte E80** family of 16 × 26 mm dual-band LoRa modules (sub-GHz and
+2.4 GHz), with an **NXP EdgeLock SE050E2** secure element next to it. The module footprint is generic
+and takes any of these:
+
+| Module | Radio chip | Bands |
+|--------|------------|-------|
+| E80-900M2212S, E80-400M2212S | Semtech **LR2021** | 850–930 MHz or 410–493 MHz, plus 2.4 GHz |
+| E80-900M2213S, E80-400M2213S | Semtech **LR1121** | 850–930 MHz or 410–493 MHz, plus 2.4 GHz |
+
+Every signal pin of the module comes out on two 8-pin headers that follow the module's own two rows:
+the SPI bus, BUSY, reset and all the DIO lines, plus the two pads Ebyte reserves for future
+expansion. The secure element has its own 3-pin header (I²C and enable) and power comes in on a 2-pin
+header. Each antenna port has its own right-angle SMA connector, fed by a 50 Ω line.
 
 68.92 × 51.80 mm, two layers, 1.6 mm, four M2.5 mounting holes. Designed in KiCad 10. The project is
 self-contained: the symbols, footprints and 3D models of every non-standard part are in [`lib/`](lib/),
@@ -24,45 +33,81 @@ This board was designed by [cvaldess](https://github.com/cvaldess) with the help
 **[Konnect](https://github.com/mixelpixx/Konnect)**, an MCP server that lets an AI agent read,
 check and edit KiCad designs through KiCad's own tooling instead of rewriting the files as text.
 
-Claude reviewed the RF layout against the module's manual, reshaped the two antenna feed lines,
-checked the design rules, added the 3D models and generated the fabrication files. It did this through
-Konnect, together with KiCad's own command-line and Python tools. Commits it co-authored carry its
-`Co-Authored-By` line.
+Claude reviewed the RF layout against the module's manual, reshaped the antenna feed lines, built the
+generic E80 symbol and footprint, checked the design rules, added the 3D models and generated the
+fabrication and assembly files. It did this through Konnect, together with KiCad's own command-line and
+Python tools. Commits it co-authored carry its `Co-Authored-By` line.
 
-## Pinout (J2, 1×14, 2.54 mm pitch)
+## Connectors
+
+All logic is 3.3 V. Pin 1 of each header is the square pad.
+
+**J1 — power (1×2, 2.54 mm)**
+
+| Pin | Signal | Notes |
+|----|--------|-------|
+| 1 | GND | |
+| 2 | 3V3 | the only supply: E80 VCC (module pin 25) and SE050 VIN |
+
+**J2 — secure element (1×3, 2.54 mm)**
 
 | Pin | Signal | Connects to | Notes |
 |----|--------|-------------|-------|
-| 1 | 3V3 | E80 VCC (pin 25), SE050 VIN | the only supply; powers the whole board |
-| 2 | MISO | E80 pin 3 | LR1121 SPI |
-| 3 | MOSI | E80 pin 4 | LR1121 SPI |
-| 4 | SCK | E80 pin 5 | LR1121 SPI |
-| 5 | NSS | E80 pin 6 | SPI chip select |
-| 6 | BUSY | E80 pin 7 | |
-| 7 | DIO7 | E80 pin 24 | LR1121 I/O, see below |
-| 8 | DIO8 | E80 pin 23 | LR1121 I/O, see below |
-| 9 | DIO9 | E80 pin 22 | LR1121 radio interrupt, see below |
-| 10 | NRST | E80 pin 21 | 10 kΩ pull-up and 100 nF to GND on board |
-| 11 | ENA | SE050 ENA | **must be driven high**, see below |
-| 12 | SDA | SE050 I²C data | 4.7 kΩ pull-up on board |
-| 13 | SCL | SE050 I²C clock | 4.7 kΩ pull-up on board |
-| 14 | GND | | |
+| 1 | ENA | SE050 ENA | **must be driven high**, see below |
+| 2 | SDA | SE050 I²C data | 4.7 kΩ pull-up on board |
+| 3 | SCL | SE050 I²C clock | 4.7 kΩ pull-up on board |
 
-**Pin 9 is the radio's interrupt line, DIO9.** Host code written for SX126x radios often calls
-this pin DIO1, but on the LR1121 the interrupt comes out on DIO9 (module pin 22), and the board uses
-the module's name. Point your driver's IRQ pin at it.
+**J3 — radio, module pins 2 to 10 (1×8, 2.54 mm)**
 
-**DIO7 and DIO8** (module pins 24 and 23) come out on pins 7 and 8. Ebyte's manual lists them as
-LR1121 input/output lines and refers to the chip's datasheet for their use. Leave them unconnected if
-you don't need them.
+| Pin | Signal | Module pin | Notes |
+|----|--------|-----------|-------|
+| 1 | DIO5 | 2 | not connected on the M2213S |
+| 2 | MISO | 3 | SPI |
+| 3 | MOSI | 4 | SPI |
+| 4 | SCK | 5 | SPI |
+| 5 | NSS | 6 | SPI chip select |
+| 6 | BUSY | 7 | |
+| 7 | DIO6 | 9 | M2212S only |
+| 8 | Future10 | 10 | reserved by Ebyte, see [Module footprint](#design-notes) |
+
+**J4 — radio, module pins 17 to 24 (1×8, 2.54 mm)**
+
+| Pin | Signal | Module pin | Notes |
+|----|--------|-----------|-------|
+| 1 | GND | | |
+| 2 | DIO7 | 24 | |
+| 3 | DIO8 | 23 | |
+| 4 | DIO9 | 22 | radio interrupt on the M2213S (LR1121), see below |
+| 5 | NRST | 21 | 10 kΩ pull-up and 100 nF to GND on board |
+| 6 | DIO10 | 20 | not connected on the M2213S |
+| 7 | DIO11 | 18 | M2212S only |
+| 8 | Future17 | 17 | reserved by Ebyte, see [Module footprint](#design-notes) |
+
+**Which DIO is the interrupt.** On the LR1121 (E80-xxxM2213S) the interrupt comes out on DIO9,
+J4 pin 4. Host code written for SX126x radios often calls this pin DIO1; the board uses the module's
+name. On the LR2021 (E80-xxxM2212S) the interrupt line is chosen in software, and both DIO5 (J3 pin 1)
+and DIO9 (J4 pin 4) are available. RadioLib's LR2021 driver defaults to DIO5, so point your driver's
+IRQ pin at the one you wire.
 
 **ENA is not optional.** R3 (100 kΩ) pulls it to ground, so the SE050 powers up in deep power-down
 and will **not answer on I²C** until the host drives ENA high. If a bus scan finds nothing at
 **0x48**, this is the reason. Unlike the standalone
 [SE050 breakout](https://github.com/cvaldess/se050-breakout), this board has no solder jumper to
-tie ENA high. If you have no GPIO to spare, connect pin 11 to 3V3 externally.
+tie ENA high. If you have no GPIO to spare, connect J2 pin 1 to 3V3 externally.
 
-All logic is 3.3 V.
+## Antenna ports
+
+The silkscreen calls the two ports **RF1** (SMA1, module pin 12) and **RF2** (SMA2, module pin 15),
+because Ebyte swapped the bands between the two module families:
+
+| Module | RF1 (pin 12) | RF2 (pin 15) |
+|--------|--------------|--------------|
+| E80-xxxM2212S (LR2021) | sub-GHz | 2.4 GHz |
+| E80-xxxM2213S (LR1121) | 2.4 GHz | sub-GHz |
+
+Both pin assignments come from the pin tables in Ebyte's user manuals. Both lines are identical 50 Ω
+feeds, so either band works on either port. Fit the right antenna to each port for the module you
+mount.
 
 ## Board
 
@@ -70,25 +115,24 @@ All logic is 3.3 V.
 
 ## Bill of materials
 
-| Ref | Value | Footprint | Purpose |
-|-----|-------|-----------|---------|
-| U1 | Ebyte E80-X00M221XS | 26-position castellated module | LR1121 dual-band LoRa radio |
-| IC2 | NXP SE050E2HQ1/Z01Z3Z | HX2QFN20, 3 × 3 mm | secure element |
-| SMA1, SMA2 | HJ-SMA175 (LCSC C1509213) | right-angle SMA jack, through-hole | 2.4 GHz and sub-GHz antenna ports |
-| C9 | 22 µF / 6.3 V (LCSC C2161824) | aluminium polymer, SMD Ø4 × 5.5 mm | bulk capacitance on the module supply, 200 mΩ ESR |
-| C5 | 100 nF | 0603 | module decoupling |
-| C8 | 100 nF | 0603 | SE050 VIN decoupling |
-| C10 | 100 nF | 0603 | NRST filter |
-| C6 | 33 nF | 0603 | ENA filter |
-| R4, R5 | 4.7 kΩ | 0603 | I²C pull-ups (SCL, SDA) |
-| R6 | 10 kΩ | 0603 | NRST pull-up |
-| R3 | 100 kΩ | 0603 | ENA pull-down |
-| J2 | 1×14 pin header | 2.54 mm pitch | host connector |
-| H1–H4 | — | M2.5, plated, tied to GND | mounting holes |
+| Ref | Value | Part number | Footprint | Purpose |
+|-----|-------|-------------|-----------|---------|
+| U2 | Ebyte E80 module | E80-900M2212S (or any module in the table above) | 26 × 16 mm castellated, `E80_Ebyte:E80-Generic` | dual-band LoRa radio |
+| U1 | SE050E2 | NXP SE050E2HQ1/Z01Z3Z (LCSC C5190917) | HX2QFN20, 3 × 3 mm | secure element |
+| SMA1, SMA2 | SMA jack | HJ Tech HJ-SMA175 (LCSC C1509213) | right-angle SMA, through-hole | antenna ports |
+| C9 | 22 µF / 6.3 V | Panasonic 6SVP22M (LCSC C2161824) | aluminium polymer, SMD Ø4 × 5.5 mm | bulk capacitance on the module supply, 200 mΩ ESR |
+| C5, C8, C10 | 100 nF | Samsung CL10B104KB8NNNC (LCSC C1591) | 0603 | module and SE050 decoupling, NRST filter |
+| C6 | 33 nF | Samsung CL10B333KB8NNNC (LCSC C21117) | 0603 | ENA filter |
+| R4, R5 | 4.7 kΩ | YAGEO RC0603FR-074K7L (LCSC C99782) | 0603 | I²C pull-ups (SCL, SDA) |
+| R6 | 10 kΩ | YAGEO RC0603FR-0710KL (LCSC C98220) | 0603 | NRST pull-up |
+| R3 | 100 kΩ | YAGEO RC0603FR-07100KL (LCSC C14675) | 0603 | ENA pull-down |
+| J1 | 1×2 pin header | | 2.54 mm pitch | power |
+| J2 | 1×3 pin header | | 2.54 mm pitch | secure element |
+| J3, J4 | 1×8 pin header | | 2.54 mm pitch | radio |
+| H1–H4 | — | | M2.5, plated, tied to GND | mounting holes |
 
-SMA1 is the **2.4 GHz** port (module pin 12) and SMA2 the **sub-GHz** port (module pin 15, labelled
-868 MHz on the silkscreen). Both pin assignments were checked against the drawing in Ebyte's
-E80-xxxM2213S user manual.
+The headers and mounting holes are marked *exclude from BOM* in the schematic, so they are not in
+the assembly BOM: the headers are fitted by hand, in whichever direction suits the host.
 
 ## Design notes
 
@@ -96,8 +140,9 @@ E80-xxxM2213S user manual.
 track with a 0.35 mm gap to the ground pour, with ground poured on both layers and stitched with via
 fences along each line. On the stack-up declared in the project (1.6 mm, 1.51 mm core, εr 4.5) that
 works out at about 49.5–55 Ω, depending on the calculation model. Each line leaves the module's
-antenna pad through a short 0.8 mm neck (the pad is narrower than the line), runs straight, turns
-through a single tangent arc of 2 mm radius, and runs straight into the SMA centre pin.
+antenna pad through a short 0.8 mm neck (the pad is narrower than the line), runs along the module's
+bottom edge, turns down through one arc of about 1.2 mm radius and runs straight into the SMA centre
+pin. The lines are about 12.9 mm (RF1) and 14.4 mm (RF2) long.
 
 **Clearances come from rules, not from hand edits.** The ground pour is set to the 0.35 mm RF gap.
 A custom rule in [`E80-900M2213S_SE050_Breakout.kicad_dru`](E80-900M2213S_SE050_Breakout.kicad_dru)
@@ -111,28 +156,53 @@ where an earlier revision was built and validated on hardware. VOUT and VCC are 
 capacitor, RST_N goes to ground and the ISO7816 pins are left unconnected. The reasons for each of
 these are in that repository's design notes. The exposed pad goes to ground through the same five
 0.3 mm vias, one in the centre and one under each of the four paste windows. What is different here:
-0603 passives, no ENA jumper, and the I²C pull-ups share the header with the radio.
+0603 passives, no ENA jumper, and the I²C pull-ups are on this board.
 
-**Module footprint.** The E80 has 26 positions but only 22 pads (positions 9, 10, 17 and 18 do not
-exist). The footprint in `lib/` follows Ebyte's drawing. If you start from Ebyte's own Altium library
-instead, note that its pin labels belong to a different, UART-based module. They were corrected here
-against the user manual and moved to the fabrication layer.
+**Module footprint.** `E80_Ebyte:E80-Generic` in `lib/` is Ebyte's own footprint for the
+E80-xxxM2212S, with two pads added. It has all 26 edge positions (1.27 mm pitch, 1.8 × 0.8 mm pads
+centred on the module edge) and the bottom ground pad 27, which is a 3 × 3 grid of 0.8 mm pads. The
+origin is the centre of the module body. Pads **10** and **17** are the positions Ebyte marks as
+*reserved for future expansion*. No current module has a pad there. The manual does not give their
+position, so they continue the 1.27 mm pitch from pads 9 and 18. Their nets are called Future10 and
+Future17 and go to the headers. With an E80-xxxM2213S fitted, pads 9, 10, 17 and 18 have no module pad
+above them and pads 2 and 20 are not connected inside the module. The matching symbol,
+`E80_Ebyte:E80-Generic`, names the antenna pins RF1 and RF2 rather than by band.
 
-**3D models.** The SMA model is the manufacturer's STEP file, positioned from its own geometry and
-checked against the connector's datasheet (6 × 6 mm body, 17 mm long, 9.5 mm high with 3.3 mm pins).
-The thread overhangs the bottom edge of the board.
+**3D models.** The E80 model is Ebyte's STEP file for the E80-xxxM2212S, positioned from its own
+geometry: its castellations line up with the module pads and the two IPX connectors sit next to pins
+12–15, as in Ebyte's drawing. The SMA model is the manufacturer's STEP file, positioned from its own
+geometry and checked against the connector's datasheet (6 × 6 mm body, 17 mm long, 9.5 mm high with
+3.3 mm pins). The thread overhangs the bottom edge of the board.
 
 ## Fabrication
 
-Everything a board house needs is in [`gerber/`](gerber/), and the same files are zipped in
-[`E80-900M2213S_SE050_Breakout_gerber.zip`](E80-900M2213S_SE050_Breakout_gerber.zip) for upload:
+**Bare board.** Everything a board house needs is in
+[`E80-900M2213S_SE050_Breakout_gerber.zip`](E80-900M2213S_SE050_Breakout_gerber.zip), ready to
+upload:
 
 - Gerber X2 for both copper layers, both solder masks, the top silkscreen, both paste layers and the
   board outline, plus the Gerber job file
 - Excellon drill files, plated and non-plated separately, with drill maps
 
-There is **no bottom silkscreen**. All 297 holes are plated (237 of them are 0.3 mm vias). The
+There is **no bottom silkscreen**. All 307 holes are plated (240 of them are 0.3 mm vias). The
 smallest track and clearance are 0.2 mm, which is within any standard two-layer service.
+
+**Assembly (PCBWay).** The files for an assembled order are in [`assembly/`](assembly/):
+
+- [`E80-900M2213S_SE050_Breakout-BOM-PCBWay.csv`](assembly/E80-900M2213S_SE050_Breakout-BOM-PCBWay.csv):
+  the BOM in PCBWay's column layout, one line per part: designators, quantity, manufacturer,
+  manufacturer part number, description, package, SMD or THT, LCSC part number and assembly notes.
+  9 lines, 13 parts (11 SMD, 2 through-hole SMA connectors).
+- [`E80-900M2213S_SE050_Breakout-centroid.csv`](assembly/E80-900M2213S_SE050_Breakout-centroid.csv):
+  the pick-and-place file for the 11 SMD parts, all on the top side, in millimetres, in the same
+  coordinates as the Gerber files.
+- [`E80-900M2213S_SE050_Breakout-assembly-top.pdf`](assembly/E80-900M2213S_SE050_Breakout-assembly-top.pdf):
+  the top assembly drawing (fabrication layer and outline), showing every designator, C9's polarity
+  and pin 1 of U1 and U2.
+
+The BOM names the **E80-900M2212S** for U2. Change that line to the variant you want before ordering.
+If the board house cannot buy the module, supply it yourself. The pin headers (J1–J4) are not in the
+assembly BOM.
 
 **Before ordering, check the RF gap against your fab's stack-up.** The 4.5 permittivity and 1.51 mm
 core in the project are generic FR-4 assumptions. Put 1.35 mm / 0.35 mm through your board house's
@@ -141,9 +211,9 @@ far from 50 Ω, change the ground zone's clearance, refill the zones and regener
 
 > **Fabrication status, precisely.** This board has not been manufactured. Nothing on it has been
 > measured, including the line impedance and the SMA transition, which are analytic estimates only.
-> The SE050 section repeats a circuit that has been validated on another board. The radio section has
-> not been validated. Treat a first order as a prototype run. There is no pick-and-place or assembly
-> BOM file yet.
+> The SE050 section repeats a circuit that has been validated on another board. The radio section and
+> the generic module footprint have not been tried with a real module yet. Treat a first order as a
+> prototype run.
 
 ## Repository layout
 
@@ -152,8 +222,8 @@ E80-900M2213S_SE050_Breakout.kicad_pro / .kicad_sch / .kicad_pcb
 E80-900M2213S_SE050_Breakout.kicad_dru      custom clearance rules for the RF section
 sym-lib-table / fp-lib-table                 project library tables, pointing into lib/ via ${KIPRJMOD}
 lib/                                         symbols, footprints and 3D models (E80, SE050, SMA)
-gerber/                                      fabrication output
-E80-900M2213S_SE050_Breakout_gerber.zip      the same fabrication output, zipped
+E80-900M2213S_SE050_Breakout_gerber.zip      bare-board fabrication output (Gerber and drill files)
+assembly/                                    BOM, pick-and-place and assembly drawing for PCBWay
 E80-900M2213S_SE050_Breakout-3D.JPG          3D render
 E80-900M2213S_SE050_Breakout-2D.JPG          bare board
 ```

@@ -1,0 +1,10 @@
+Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footprint,Type,LCSC Part #,Your Instructions / Notes
+1,U1,1,NXP Semiconductors,SE050E2HQ1/Z01Z3Z,"EdgeLock SE050E2 secure element, I2C","HX2QFN20 (QFN-20) 3 x 3 mm, 0.4 mm pitch, exposed pad",SMD,C5190917,Exposed pad (pin 21) to GND.
+2,U2,1,Ebyte,E80-900M2212S,"LoRa module, Semtech LR2021, sub-GHz + 2.4 GHz, SPI","26 x 16 mm castellated module, 26 edge pads + bottom GND pad",SMD,,"Same footprint also fits E80-400M2212S, E80-900M2213S and E80-400M2213S: confirm the variant with the customer before buying. Bottom GND pad 27 = 9 pads of 0.8 mm."
+3,"C5,C8,C10",3,Samsung Electro-Mechanics,CL10B104KB8NNNC,Capacitor 100nF 50V X7R +/-10%,0603 (1608 metric),SMD,C1591,
+4,C6,1,Samsung Electro-Mechanics,CL10B333KB8NNNC,Capacitor 33nF 50V X7R +/-10%,0603 (1608 metric),SMD,C21117,
+5,C9,1,Panasonic,6SVP22M,"Aluminium polymer capacitor 22uF 6.3V +/-20%, 200 mOhm ESR","SMD, D4 x L5.5 mm",SMD,C2161824,Polarized: positive terminal = pad 1 (+ mark on silkscreen).
+6,R3,1,YAGEO,RC0603FR-07100KL,Resistor 100k 1% 100mW,0603 (1608 metric),SMD,C14675,
+7,"R4,R5",2,YAGEO,RC0603FR-074K7L,Resistor 4.7k 1% 100mW,0603 (1608 metric),SMD,C99782,
+8,R6,1,YAGEO,RC0603FR-0710KL,Resistor 10k 1% 100mW,0603 (1608 metric),SMD,C98220,
+9,"SMA1,SMA2",2,HJ Tech,HJ-SMA175,"SMA jack, right-angle, 50 Ohm",Through-hole,THT,C1509213,Through-hole: solder after reflow. Thread overhangs the board edge.

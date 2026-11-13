@@ -18,3 +18,9 @@ fp-info-cache
 
 # Third-party documentation: get the current version from the manufacturer
 *_UserManual_*.pdf
+
+# Fabrication output: the repository carries only the zip
+gerber/
+
+# Ebyte E80-xxxM2212S downloads (manual, Altium library, 3D model, demo code): get them from the manufacturer
+E80-900M2212S(LR2021)/
