@@ -1,6 +1,6 @@
 # E80-X00M221XS + SE050 Breakout
 
-![3D render of the board](E80-900M2213S_SE050_Breakout-3D.JPG)
+![Cover](E80-900M2213S_SE050_Breakout-Cover.png)
 
 <a href="https://www.pcbway.com/project/shareproject/E80_900M2213S_SE050_Breakout_48d6f62d.html"><img src="https://www.pcbway.com/project/img/images/frompcbway-1220.png" alt="PCB from PCBWay" /></a>
 
@@ -112,7 +112,7 @@ mount.
 ## Board
 
 ![Bare PCB](E80-900M2213S_SE050_Breakout-2D.JPG)
-
+![3D render of the board](E80-900M2213S_SE050_Breakout-3D.JPG)
 ## Bill of materials
 
 | Ref | Value | Part number | Footprint | Purpose |
