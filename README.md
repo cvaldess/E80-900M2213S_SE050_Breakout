@@ -2,8 +2,6 @@
 
 ![Cover](E80-900M2213S_SE050_Breakout-Cover.png)
 
-<a href="https://www.pcbway.com/project/shareproject/E80_900M2213S_SE050_Breakout_48d6f62d.html"><img src="https://www.pcbway.com/project/img/images/frompcbway-1220.png" alt="PCB from PCBWay" /></a>
-
 A breakout board for the **Ebyte E80** family of 16 × 26 mm dual-band LoRa modules (sub-GHz and
 2.4 GHz), with an **NXP EdgeLock SE050E2** secure element next to it. The module footprint is generic
 and takes any of these:
